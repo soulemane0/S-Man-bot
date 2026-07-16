@@ -1,0 +1,22 @@
+name: Post S-MAN 8h
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publier sur Facebook
+        run: |
+          MESSAGES=(
+            "Bonjour la famille S-MAN ☀️ Nouvelle journée, nouvelles opportunités ! On ne lâche rien 💪 #Motivation"
+            "S-MAN vous souhaite une excellente journée ! Travaillez dur, rêvez grand 🚀"
+            "Hello la famille ! Quel est ton objectif aujourd'hui ? Partage en commentaire 👇 #SMAN"
+            "Le succès appartient à ceux qui se lèvent tôt. Bonne journée à tous ☀️ #Business"
+            "Vendredi est là ! On finit la semaine en beauté. Force à vous la famille ❤️"
+          )
+          RANDOM_MSG=${MESSAGES[$RANDOM % ${#MESSAGES[@]}]}
+          curl -X POST "https://graph.facebook.com/${{ secrets.PAGE_ID }}/feed" -d "message=$RANDOM_MSG" -d "access_token=${{ secrets.PAGE_ACCESS_TOKEN }}"
