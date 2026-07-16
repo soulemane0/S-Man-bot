@@ -9,7 +9,7 @@ jobs:
   post:
     runs-on: ubuntu-latest
     steps:
-      - name: Publier LEYMANE avec image
+      - name: Publier LEYMANE texte
         run: |
           MESSAGES=(
             "Bonjour famille LEYMANE ☀️ Dieu a un plan pour toi aujourd'hui. Avance avec foi 🙏 #Foi"
@@ -19,48 +19,29 @@ jobs:
             "Chaque jour est une nouvelle grâce. Lève-toi et brille ✨ Famille LEYMANE"
             "Le succès vient à ceux qui persévèrent. Dieu n'abandonne jamais les persévérants ❤️"
             "Sois fort et courageux. Le Seigneur est avec toi partout où tu vas 🙏 Josué 1:9 - LEYMANE"
-            "Aujourd'hui, choisis la joie. Choisis la paix. Choisis la foi ☀️ #Sagesse"
+            "Aujourd'hui, choisis la joie. Choisis la paix. Choisis la foi ☀️"
             "Ton travail acharné d'aujourd'hui est la bénédiction de demain 💼 #LEYMANE"
             "Ne regarde pas en arrière, tu ne vas pas par là. Avance ! 🚀 LEYMANE"
-            "Que la paix de Dieu garde ton cœur aujourd'hui 🕊️ #Benediction #LEYMANE"
-            "Dieu ferme une porte pour en ouvrir une meilleure. Garde espoir ! 🙏 LEYMANE"
+            "Que la paix de Dieu garde ton cœur aujourd'hui 🕊️ #LEYMANE"
+            "Dieu ferme une porte pour en ouvrir une meilleure. Garde espoir ! 🙏"
             "La discipline est la prière du corps. Lève-toi et agis 💪 - LEYMANE"
             "Tu es béni pour être une bénédiction pour les autres 🙏 Famille LEYMANE"
             "Le découragement est temporaire, la gloire de Dieu est éternelle ✨"
             "Travaille en silence, laisse ta réussite faire du bruit 🤫💰 - LEYMANE"
             "Avec Dieu, tout est possible. Matthieu 19:26 🙏 LEYMANE"
-            "Ta vie est un témoignage. Fais en sorte qu'il inspire les autres ❤️ #LEYMANE"
-            "Bonsoir famille LEYMANE 🌙 Merci Seigneur pour cette journée. Demain sera meilleur !"
-            "Nuit bénie à tous. Que Dieu vous protège et vous renouvelle 🙏🌙 LEYMANE"
-            "Le matin, remets ta journée entre les mains de Dieu, le soir remercie-le ☀️🌙 - LEYMANE"
+            "Ta vie est un témoignage. Fais en sorte qu'il inspire les autres ❤️"
+            "Bonsoir famille LEYMANE 🌙 Merci Seigneur pour cette journée !"
+            "Nuit bénie à tous. Que Dieu vous protège 🙏🌙 LEYMANE"
+            "Le matin, remets ta journée à Dieu, le soir remercie-le ☀️🌙 - LEYMANE"
             "Le plus grand risque est de ne prendre aucun risque. Ose ! #LEYMANE"
-            "Dieu ne t'a pas donné un esprit de peur, mais de force et de sagesse 📖"
+            "Dieu ne t'a pas donné un esprit de peur, mais de force 📖"
             "Chaque petit pas te rapproche de ton grand destin. Continue 👣 LEYMANE"
             "Sois la lumière que tu veux voir dans ce monde ✨ #LEYMANE"
-            "La prière + Le travail = Le miracle 🙏💪 C'est la formule LEYMANE"
+            "La prière + Le travail = Le miracle 🙏💪 Formule LEYMANE"
             "Ne compare pas ton chapitre 1 au chapitre 20 des autres. Ton heure arrive ⏰"
             "Reste humble, prie beaucoup, travaille dur. Dieu fera le reste 🙏 LEYMANE"
-            "Aujourd'hui est le jour que le Seigneur a fait, réjouissons-nous ! 🎉 LEYMANE"
+            "Aujourd'hui est le jour que le Seigneur a fait, réjouissons-nous ! 🎉"
             "Ta foi peut déplacer ce qui bloque ton chemin. Crois seulement ! ⛰️ LEYMANE"
           )
-
-          IMAGES=(
-            "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1080"
-            "https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?w=1080"
-            "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1080"
-            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1080"
-            "https://images.unsplash.com/photo-1499209974431-9dddce7f88?w=1080"
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1080"
-            "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1080"
-            "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1080"
-            "https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?w=1080"
-            "https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=1080"
-          )
-
           RANDOM_MSG=${MESSAGES[$RANDOM % ${#MESSAGES[@]}]}
-          RANDOM_IMG=${IMAGES[$RANDOM % ${#IMAGES[@]}]}
-
-          curl -X POST "https://graph.facebook.com/${{ secrets.PAGE_ID }}/photos" \
-          -F "url=$RANDOM_IMG" \
-          -F "caption=$RANDOM_MSG" \
-          -F "access_token=${{ secrets.PAGE_ACCESS_TOKEN }}"
+          curl -X POST "https://graph.facebook.com/${{ secrets.PAGE_ID }}/feed" -d "message=$RANDOM_MSG" -d "access_token=${{ secrets.PAGE_ACCESS_TOKEN }}"
